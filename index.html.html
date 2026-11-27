@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>خطة المذاكرة حتى 31/12/2026</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--tx:#1f2328;--mu:#6b7280;--bd:#e5e2d9;--ac:#2f6fed;--hl:#fff4d6;--hot:#fde8e0;--phy:#2f6fed;--bio:#1a9a5a;--chem:#c2410c;--geo:#7c3aed;--les:#6b7280;--new:#b45309;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--card:#1f2227;--tx:#e8e8e8;--mu:#9aa0a6;--bd:#33373d;--hl:#3a331c;--hot:#3a2620;--ac:#6b9bff;--phy:#6b9bff;--bio:#3ecf8e;--chem:#fb923c;--geo:#a78bfa;--les:#9aa0a6;--new:#fbbf24;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15171a;--card:#1f2227;--tx:#e8e8e8;--mu:#9aa0a6;--bd:#33373d;--hl:#3a331c;--hot:#3a2620;--ac:#6b9bff;--phy:#6b9bff;--bio:#3ecf8e;--chem:#fb923c;--geo:#a78bfa;--les:#9aa0a6;--new:#fbbf24;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.5}
+.w{max-width:680px;margin:0 auto;padding:14px}
+h1{font-size:20px;margin:6px 0}
+.top{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:5}
+.bar{height:10px;background:var(--bd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);width:0}
+.st{font-size:13px;color:var(--mu);margin-top:6px;display:flex;gap:12px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--mu);margin:6px 0 12px}
+.d{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:10px 0}
+.d.hot{border-color:#e07a5f}.d.today{background:var(--hl)}
+.dh{display:flex;justify-content:space-between;font-weight:600;font-size:15px}
+.dh span{font-weight:400;font-size:12px;color:var(--mu)}
+label{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--bd);font-size:15px;cursor:pointer}
+label:first-of-type{margin-top:6px}
+input{width:20px;height:20px;accent-color:var(--ac);flex:none}
+.k{width:8px;height:8px;border-radius:50%;flex:none}
+.x{text-decoration:line-through;color:var(--mu)}
+.h{margin-inline-start:auto;font-size:12px;color:var(--mu);white-space:nowrap}
+.tag{font-size:11px;padding:1px 6px;border-radius:8px;border:1px solid var(--bd);color:var(--mu)}
+button{font:inherit;font-size:13px;padding:6px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+</style></head><body><div class="w">
+<h1>📚 خطة المذاكرة: 28/11 ← 31/12/2026</h1>
+<div class="top"><div class="bar"><i id="pb"></i></div><div class="st" id="st"></div></div>
+<p class="note">الأولوية: فيزيكس الأول (تخلص كلها) وبعدها بايو وكيم بالتبادل. الخلفية الحمرا = أسابيع المذاكرة المكثفة 13–24 ديسمبر. "جديد" = سيشنات الأسبوع الحالية، و"متراكم" = القديم. الخطة بتغطي حوالي 112 ساعة من 272 (مش كلهم).</p>
+<div id="L"></div>
+<p><button id="tb">النزول لليوم</button> <button id="rb">مسح كل العلامات</button></p>
+</div>
+<script>
+const AR=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const S={phy:['فيزيكس',3],bio:['بايو',2],chem:['كيم',4],geo:['جيو',2]};
+const q=[];for(let i=1;i<=24;i++)q.push({k:'phy',n:i});
+let b=0,c=0;for(let r=0;r<25;r++)q.push({k:'bio',n:++b},{k:'bio',n:++b},{k:'chem',n:++c});
+let qi=0,left=3,started=false;
+function take(av){const o=[];while(av>0&&qi<q.length){const s=q[qi],len=S[s.k][1],t=Math.min(left,av);
+o.push({k:s.k,n:s.n,h:t,p:started?'كمّل':(t<len?'بداية':'')});av-=t;left-=t;started=true;
+if(left<=0){qi++;left=qi<q.length?S[q[qi].k][1]:0;started=false}}return o}
+const pad=n=>String(n).padStart(2,'0');
+const days=[];
+for(let d=new Date(2026,10,28);d<=new Date(2026,11,31);d.setDate(d.getDate()+1)){
+ const w=d.getDay(),m=d.getMonth()+1,dd=d.getDate(),key=`${dd}-${m}`;
+ const hot=m==12&&dd>=13&&dd<=24;
+ const NEW={0:[['bio',2]],1:[['phy',3]],2:[['bio',2]],3:[['geo',2]],5:[['chem',4]],6:[['phy',3],['geo',2]]}[w]||[];
+ const st=(hot?[10,10,10,10,4,7,7]:[4.5,4.5,4.5,4.5,0,6,6])[w];
+ const T=[];
+ NEW.forEach(([k,h])=>T.push({k,h,t:`${S[k][0]} (جديد)`,bl:0}));
+ take(Math.max(0,st-NEW.reduce((a,x)=>a+x[1],0))).forEach(x=>T.push({k:x.k,h:x.h,t:`${S[x.k][0]} متراكم: سيشن ${x.n}${x.p?' ('+x.p+')':''}`,bl:1}));
+ if(w==4){T.push({k:'les',h:3,t:'عربي 3م',bl:0},{k:'les',h:3,t:'فرنساوي 6:30م',bl:0})}
+ if(w==5)T.push({k:'les',h:3,t:'فرنساوي 1م',bl:0});
+ if(w==6)T.push({k:'les',h:3,t:'عربي 1م',bl:0});
+ T.forEach((x,i)=>x.id=`${key}-${i}`);
+ days.push({key,lbl:`${AR[w]} ${pad(dd)}/${pad(m)}`,hot,T,school:w<4,iso:`${d.getFullYear()}-${m}-${dd}`});
+}
+let done={};try{done=JSON.parse(localStorage.getItem('plan26')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('plan26',JSON.stringify(done))}catch(e){}}
+const now=new Date(),todayIso=`${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()}`;
+function render(){
+ let tot=0,dn=0;const by={phy:[0,0],bio:[0,0],chem:[0,0]};
+ document.getElementById('L').innerHTML=days.map(d=>{
+  const ok=d.T.filter(x=>done[x.id]).length;
+  d.T.forEach(x=>{if(x.bl){tot+=x.h;by[x.k][1]+=x.h;if(done[x.id]){dn+=x.h;by[x.k][0]+=x.h}}});
+  return `<div class="d${d.hot?' hot':''}${d.iso==todayIso?' today':''}" id="d${d.key}"><div class="dh">${d.lbl}<span>${d.school?'مدرسة · ':''}${ok}/${d.T.length}</span></div>`+
+  (d.T.length?d.T.map(x=>`<label><input type="checkbox" data-id="${x.id}"${done[x.id]?' checked':''}><i class="k" style="background:var(--${x.k})"></i><span class="${done[x.id]?'x':''}">${x.t}</span>${x.bl?'':x.k=='les'?'<span class="tag">درس</span>':''}<span class="h">${x.h}س</span></label>`).join(''):'<label style="cursor:default">يوم راحة / دروس بس</label>')+'</div>'}).join('');
+ document.getElementById('pb').style.width=(dn/272*100)+'%';
+ const f=x=>`${x[0]}/${x[1]}س`;
+ document.getElementById('st').innerHTML=`<b>متراكم: ${dn} من 272 س (${Math.round(dn/272*100)}%)</b><span>فيزيكس ${f(by.phy)}</span><span>بايو ${f(by.bio)}</span><span>كيم ${f(by.chem)}</span>`;
+}
+document.getElementById('L').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;
+ if(e.target.checked)done[id]=1;else delete done[id];save();render()});
+const go=()=>{const el=document.querySelector('.today');if(el)el.scrollIntoView({block:'center'})};
+document.getElementById('tb').onclick=go;
+let armed=0;const rb=document.getElementById('rb');
+rb.onclick=()=>{if(!armed){armed=1;rb.textContent='اضغط تاني للتأكيد';setTimeout(()=>{armed=0;rb.textContent='مسح كل العلامات'},3000)}else{done={};save();render();armed=0;rb.textContent='مسح كل العلامات'}};
+render();
+</script></body></html>
